@@ -22,8 +22,8 @@ const HERO_POSTER = "../media/hero-poster.jpg";
 const CATEGORIES = [
   { key: "msb", title: "Mind Soul Body", mediaOnly: true, en: "SERIES · SAUDI ARABIA", desc: "سرپرستی انیمیشن و انیماتور در سه قسمت از مجموعه، محصول عربستان" },
   { key: "mini", title: "Minicerilar", mediaOnly: true, en: "SERIES · TURKEY", desc: "سرپرستی انیمیشن و انیماتور در سریال ترکی Minicerilar" },
-  { key: "live", title: "ترکیب با تصویر زنده", en: "LIVE ACTION", desc: "کاراکتر سه‌بعدی گراز برای سریال «پایتخت» و کاراکتر پروانه برای جشنواره‌ای در تاجیکستان" },
-  { key: "ad", title: "تبلیغات و تیزر", en: "COMMERCIAL", desc: "تیزر المپیک برای تلوبیون و تیزر و تابلوی سه‌بعدی «شمرون کباب»" },
+  { key: "live", mediaOnly: true, title: "ترکیب با تصویر زنده", en: "LIVE ACTION", desc: "کاراکتر سه‌بعدی گراز برای سریال «پایتخت» و کاراکتر پروانه برای جشنواره‌ای در تاجیکستان" },
+  { key: "ad", mediaOnly: true, title: "تبلیغات و تیزر", en: "COMMERCIAL", desc: "تیزر المپیک برای تلوبیون و تیزر و تابلوی سه‌بعدی «شمرون کباب»" },
 ];
 
 const WORKS = [
@@ -37,7 +37,7 @@ const WORKS = [
   { id: "butterfly", t: "جشنواره‌ی تاجیکستان", m: "انیمیت کاراکتر پروانه در نمای زنده", c: "live", clip: 1, at: 138 },
   { id: "squirrel", t: "سریال ترکی Minicerilar", m: "انیمیشن کاراکتر کارتونی، حالت چهره و حرکت بدن", c: "mini", clip: 1, at: 158 },
   { id: "cartoon", t: "سریال ترکی Minicerilar", m: "دیالوگ و بازی چند کاراکتر در یک صحنه", c: "mini", clip: 1, code: "EP04", at: 63 },
-  { id: "cow", t: "سریال «پایتخت»", m: "تست شات کاراکتر گراز روی پلان زنده", c: "live", at: 150 },
+  { id: "cow", t: "سریال «پایتخت»", m: "تست شات کاراکتر گراز روی پلان زنده", c: "live", at: 153.65, previewLength: 2.35 },
 ];
 
 /* نرم‌افزارها در دوپ‌شیت: [نام، توضیح، سطح ۱ تا ۳] */
