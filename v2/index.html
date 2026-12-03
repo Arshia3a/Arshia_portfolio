@@ -63,7 +63,25 @@
       font-size: clamp(.65rem, 1.8vw, .9rem);
     }
     .media-only .tile::after { content: none; }
-    .media-only .tile:hover img, .media-only .tile:hover video { transform: none; }
+    .media-only .tile,
+    .media-only .pgrid .tile:first-child:not(:only-child) { aspect-ratio: 16 / 9; }
+    .media-only .tile :is(img, video),
+    .media-only .tile:hover :is(img, video) {
+      transform: scale(var(--preview-zoom, 1.35));
+      transform-origin: var(--preview-center, 50% 33%);
+    }
+    .media-only .tile:has(img[src$="/cat.jpg"]) {
+      --preview-zoom: 1.69;
+      --preview-center: 50% 23%;
+    }
+    .media-only .tile:has(img[src$="/oldman.jpg"]) {
+      --preview-zoom: 1.85;
+      --preview-center: 50% 47%;
+    }
+    .media-only .tile:has(img[src$="/squirrel.jpg"]) {
+      --preview-zoom: 1.51;
+      --preview-center: 76% 34%;
+    }
     .ai-grid {
       width: min(100%, 1160px);
       display: grid;
@@ -326,7 +344,7 @@
     <div class="lb-info"><h3>دمو ریل ارشیا امیرآبادی فراهانی</h3><p id="lbLabel"></p></div>
   </dialog>
 
-  <script src="works.js?v=portfolio-shots"></script>
+  <script src="works.js?v=portfolio-shots-clean"></script>
   <script src="script.js?v=portfolio-shots"></script>
 </body>
 </html>
