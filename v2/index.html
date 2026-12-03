@@ -89,6 +89,23 @@
       --preview-zoom: 1.51;
       --preview-center: 76% 34%;
     }
+    .media-only .tile:has(img[src$="/boar.jpg"]) {
+      --preview-zoom: 1.56;
+      --preview-center: 50% 38%;
+    }
+    .media-only .tile:has(img[src$="/butterfly.jpg"]),
+    .media-only .tile:has(img[src$="/cow.jpg"]) {
+      --preview-zoom: 1.46;
+      --preview-center: 50% 28%;
+    }
+    .media-only .tile:has(img[src$="/billboard.jpg"]) {
+      --preview-zoom: 1.68;
+      --preview-center: 50% 50%;
+    }
+    .media-only .tile:has(img[src$="/octopus.jpg"]) {
+      --preview-zoom: 1.52;
+      --preview-center: 50% 16%;
+    }
     .ai-grid {
       width: min(100%, 1160px);
       display: grid;
@@ -207,7 +224,7 @@
               <ul>
                 <li>سرپرستی انیمیشن و انیماتور در سریال ترکی Minicerilar</li>
                 <li>سرپرستی انیمیشن سریال ترکی Notlar</li>
-                <li><strong>«نبرد بادبادک‌ها»</strong> · انیماتور کاراکتر و آبجکت و سرپرست موشن‌کپچر فیلم سینمایی</li>
+                <li><strong>«نبرد بادبادک‌ها»</strong> · انیماتور کاراکتر و آبجکت، سرپرست موشن‌کپچر و <bdi>Layout</bdi> فیلم سینمایی</li>
                 <li>انیماتور کاراکتر و آبجکت در پروژه‌ی آذربایجانی Cirtdan</li>
                 <li>سرپرستی انیمیشن و انیماتور در سریال «جوانمردان»</li>
                 <li>Layout پروژهٔ سینمایی <bdi>Aytak</bdi></li>
@@ -351,7 +368,7 @@
     <div class="lb-info"><h3>دمو ریل ارشیا امیرآبادی فراهانی</h3><p id="lbLabel"></p></div>
   </dialog>
 
-  <script src="works.js?v=portfolio-shots-clean"></script>
+  <script src="works.js?v=all-project-loops"></script>
   <script src="script.js?v=portfolio-shots"></script>
 </body>
 </html>
