@@ -16,7 +16,7 @@
     const items = WORKS.filter((w) => w.c === cat.key);
     if (!items.length) return;
     const card = document.createElement("article");
-    card.className = "pcard";
+    card.className = cat.mediaOnly ? "pcard media-only" : "pcard";
     card.style.setProperty("--i", i);
     card.innerHTML = `
       <div class="pcard-head">
@@ -34,12 +34,16 @@
           .map((w) => {
             const head = w.t === cat.title ? w.m : w.t;
             const sub = w.t === cat.title ? "" : w.m;
+            const stopAt = w.previewLength ? w.at + w.previewLength : 0;
+            const preview = stopAt ? `${REEL}#t=${w.at}` : w.clip ? `../media/clip-${w.id}.mp4` : "";
             return `
-          <button class="tile" data-at="${w.at}" data-label="${w.t} · ${w.m}" aria-label="${w.t}، ${w.m}؛ پخش در دمو ریل">
+          <button class="tile" data-at="${w.at}" data-label="${cat.mediaOnly ? "" : `${w.t} · ${w.m}`}" aria-label="${w.t}، ${w.m}؛ پخش در دمو ریل">
             <img src="../media/${w.id}.jpg" alt="${w.t}" loading="lazy">
-            ${w.clip ? `<video muted loop playsinline preload="none" data-src="../media/clip-${w.id}.mp4"></video><span class="live">در حال پخش</span>` : ""}
-            <span class="tile-cap"><b>${head}</b>${sub ? `<small>${sub}</small>` : ""}</span>
-            ${w.code ? `<span class="tile-code" dir="ltr">${w.code}</span>` : ""}
+            ${preview ? `<video muted playsinline preload="none" ${stopAt ? `data-start="${w.at}" data-end="${stopAt}"` : "loop"} data-src="${preview}"></video>` : ""}
+            ${cat.mediaOnly ? "" : `
+              ${preview ? `<span class="live">در حال پخش</span>` : ""}
+              <span class="tile-cap"><b>${head}</b>${sub ? `<small>${sub}</small>` : ""}</span>
+              ${w.code ? `<span class="tile-code" dir="ltr">${w.code}</span>` : ""}`}
           </button>`;
           })
           .join("")}
@@ -48,33 +52,48 @@
   });
 
   function play(tile) {
-    const v = tile.querySelector("video");
-    if (!v || reduce) return;
-    if (!v.src) v.src = v.dataset.src;
-    const p = v.play();
-    if (p && p.catch) p.catch(() => {});
-    tile.classList.add("playing");
+    const video = tile.querySelector("video");
+    if (reduce || !video) return;
+    if (!video.getAttribute("src")) video.src = video.dataset.src;
+    video.play().catch(() => {});
   }
   function stop(tile) {
-    const v = tile.querySelector("video");
-    if (!v) return;
-    v.pause();
+    const video = tile.querySelector("video");
+    if (!video) return;
+    video.pause();
     tile.classList.remove("playing");
   }
-  const tiles = stack.querySelectorAll(".tile");
-  if (canHover) {
-    tiles.forEach((t) => {
-      t.addEventListener("mouseenter", () => play(t));
-      t.addEventListener("mouseleave", () => stop(t));
-      t.addEventListener("focus", () => play(t));
-      t.addEventListener("blur", () => stop(t));
-    });
-  } else if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(
-      (es) => es.forEach((e) => (e.intersectionRatio > 0.7 ? play(e.target) : stop(e.target))),
-      { threshold: [0, 0.7, 1] }
-    );
-    tiles.forEach((t) => t.querySelector("video") && io.observe(t));
+  const viewportPreviews = [];
+  stack.querySelectorAll(".tile").forEach((tile) => {
+    const video = tile.querySelector("video");
+    if (!video) return;
+    video.addEventListener("playing", () => tile.classList.add("playing"));
+    if (video.dataset.end) {
+      const start = Number(video.dataset.start);
+      const end = Number(video.dataset.end);
+      video.addEventListener("timeupdate", () => {
+        if (video.currentTime >= end) video.currentTime = start;
+      });
+    }
+    if (!canHover || tile.closest(".media-only")) {
+      viewportPreviews.push(tile);
+      return;
+    }
+    tile.addEventListener("mouseenter", () => play(tile));
+    tile.addEventListener("mouseleave", () => stop(tile));
+    tile.addEventListener("focus", () => play(tile));
+    tile.addEventListener("blur", () => stop(tile));
+  });
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, intersectionRatio }) => {
+        if (intersectionRatio >= 0.55) play(target);
+        else stop(target);
+      });
+    }, { threshold: [0, 0.55] });
+    viewportPreviews.forEach((tile) => observer.observe(tile));
+  } else {
+    viewportPreviews.forEach(play);
   }
 
   /* ---------- reel lightbox ---------- */
