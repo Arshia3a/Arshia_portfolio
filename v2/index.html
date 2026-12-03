@@ -62,6 +62,18 @@
       color: #fff;
       font-size: clamp(.65rem, 1.8vw, .9rem);
     }
+    .media-only .tile::after { content: none; }
+    .media-only .tile:hover img, .media-only .tile:hover video { transform: none; }
+    .ai-grid {
+      width: min(100%, 1160px);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+      gap: 18px;
+      margin: 0 auto;
+    }
+    .ai-grid .box { padding: clamp(20px, 3vw, 30px); }
+    .ai-grid .box h3 { font-size: 1.12rem; }
+    .ai-grid .box p { line-height: 1.95; }
   </style>
   <script>
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -150,7 +162,7 @@
       <div class="sh reveal">
         <span class="kicker" dir="ltr">01 — WORK</span>
         <h2 class="display">نمونه‌کارها</h2>
-        <p class="sub">تصاویر و کلیپ‌ها از دمو ریل انتخاب شده‌اند. با نگه داشتن نشانگر روی هر کار، کلیپ کوتاه آن پخش می‌شود و با کلیک، دمو ریل از همان شات باز می‌شود.</p>
+        <p class="sub">برای دیدن هر شات در دمو ریل، روی پیش‌نمایش آن کلیک کنید.</p>
       </div>
       <div class="stack" id="stack"></div>
     </section>
@@ -173,6 +185,7 @@
                 <li><strong>«نبرد بادبادک‌ها»</strong> · انیماتور کاراکتر و آبجکت و سرپرست موشن‌کپچر فیلم سینمایی</li>
                 <li>انیماتور کاراکتر و آبجکت در پروژه‌ی آذربایجانی Cirtdan</li>
                 <li>سرپرستی انیمیشن و انیماتور در سریال «جوانمردان»</li>
+                <li>Layout پروژهٔ سینمایی <bdi>Aytak</bdi></li>
               </ul>
             </div>
           </div>
@@ -218,28 +231,29 @@
     </section>
 
     <!-- ============ AI EXPERIENCE ============ -->
-    <section class="experience" id="ai">
+    <section class="experience ai-experience" id="ai">
       <div class="sh reveal">
         <span class="kicker" dir="ltr">03 — AI</span>
-        <h2 class="display">تجربهٔ کار با هوش مصنوعی</h2>
+        <h2 class="display">هوش مصنوعی در تولید انیمیشن</h2>
+        <p class="sub">در پایپلاین تولید، از هوش مصنوعی برای توسعهٔ تصویر مرجع، پیش‌تصویرسازی و تست حرکت استفاده می‌کنم. خروجی‌ها را بر اساس ثبات کاراکتر، ترکیب‌بندی و تایمینگ ارزیابی می‌کنم و در صورت نیاز، آن‌ها را در فرایند انیمیشن کی‌فریم و اصلاح دستی شات به کار می‌گیرم.</p>
       </div>
-      <div class="exp-grid">
-        <div class="exp-list">
-          <div class="box reveal">
-            <h3>پرامپت‌نویسی و تولید تصویر و ویدئو</h3>
-            <p>در پرامپت‌نویسی حرفه‌ای برای مدل‌های تولید تصویر و ویدئو تجربه دارم. برای ساخت فریم‌های مرجع، تست حرکت و نمونه‌های ویدئویی با مدل‌هایی مانند <bdi>MiniMax</bdi>، <bdi>Seedance</bdi> و <bdi>Kling 3</bdi> کار کرده‌ام. پرامپت‌ها را بر اساس نتیجه بازبینی می‌کنم تا حرکت، ترکیب‌بندی و ثبات ظاهر کاراکتر به نیاز شات نزدیک‌تر شود.</p>
-          </div>
-          <div class="box reveal">
-            <h3><bdi>Agent</bdi>ها و APIها</h3>
-            <p>با <bdi>Agent</bdi>ها و APIها برای اتصال ابزارها و خودکارسازی مراحل تکراری کار کرده‌ام. در چند پروژهٔ شخصی از <bdi>Claude Code</bdi> و <bdi>Codex</bdi> برای توسعهٔ ابزار و بررسی و اصلاح کد استفاده کرده‌ام.</p>
-          </div>
-        </div>
-        <aside class="exp-side">
-          <div class="box reveal">
-            <h3>پایپلاین‌های تلفیقی تولید</h3>
-            <p>چند پایپلاین طراحی و پیاده‌سازی کرده‌ام که خروجی ابزارهای هوش مصنوعی را وارد فرایند متداول تولید انیمیشن می‌کنند. تجربه‌ام شامل استفاده از فریم‌ها و ویدئوهای تولیدشده برای پیش‌تصویرسازی و تست حرکت، و ترکیب آن‌ها با انیمیشن کی‌فریم و اصلاح دستی شات است.</p>
-          </div>
-        </aside>
+      <div class="ai-grid">
+        <article class="box reveal">
+          <h3>پرامپت‌نویسی و کنترل خروجی</h3>
+          <p>پرامپت را بر اساس هدف شات، حرکت کاراکتر، قاب و دوربین طراحی می‌کنم. با <bdi>MiniMax</bdi>، <bdi>Seedance</bdi> و <bdi>Kling 3</bdi> چند برداشت تولید و مقایسه می‌کنم تا گزینهٔ مناسب را برای ادامهٔ کار انتخاب کنم.</p>
+        </article>
+        <article class="box reveal">
+          <h3>تولید با <bdi>ComfyUI</bdi> و <bdi>Higgsfield</bdi></h3>
+          <p>در <bdi>ComfyUI</bdi> برای تولید و بازبینی تصویر و ویدئو Workflowهای نودمحور می‌سازم. از <bdi>Higgsfield</bdi> برای آزمودن حرکت دوربین و مقایسهٔ برداشت‌های بصری در مرحلهٔ <bdi>Previs</bdi> استفاده می‌کنم.</p>
+        </article>
+        <article class="box reveal">
+          <h3>توسعهٔ ابزار با <bdi>Agent</bdi>ها و <bdi>API</bdi>ها</h3>
+          <p>در چند پروژهٔ شخصی، با <bdi>Claude Code</bdi> و <bdi>Codex</bdi> ابزار توسعه داده‌ام، کد را بازبینی و اصلاح کرده‌ام و با <bdi>API</bdi>ها مراحل تکرارشونده را به هم متصل کرده‌ام.</p>
+        </article>
+        <article class="box reveal">
+          <h3>طراحی پایپلاین تلفیقی</h3>
+          <p>چند پایپلاین برای ترکیب خروجی مدل‌ها با فرایند کلاسیک انیمیشن طراحی و پیاده‌سازی کرده‌ام. فریم‌های مرجع و تست‌های حرکت را به <bdi>Previs</bdi> و اجرای شات منتقل می‌کنم و اصلاح نهایی تایمینگ و بازی کاراکتر را در مرحلهٔ انیمیشن انجام می‌دهم.</p>
+        </article>
       </div>
     </section>
 
@@ -312,7 +326,7 @@
     <div class="lb-info"><h3>دمو ریل ارشیا امیرآبادی فراهانی</h3><p id="lbLabel"></p></div>
   </dialog>
 
-  <script src="works.js"></script>
-  <script src="script.js?v=reel"></script>
+  <script src="works.js?v=portfolio-shots"></script>
+  <script src="script.js?v=portfolio-shots"></script>
 </body>
 </html>
