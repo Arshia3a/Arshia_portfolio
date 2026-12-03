@@ -12,6 +12,66 @@
   <meta name="theme-color" content="#0a0a0c">
   <link rel="preload" href="../fonts/Vazirmatn-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .hero-reel {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      width: min(100%, 690px);
+      aspect-ratio: 726 / 309;
+      margin: clamp(24px, 4vw, 44px) auto;
+      border: 1px solid #ffffff26;
+      border-radius: clamp(12px, 3vw, 24px);
+      background: linear-gradient(#e7e7e7 88%, #c5c5c5);
+      box-shadow: 0 20px 64px #0008;
+      color: #191d24;
+      cursor: pointer;
+      container-type: inline-size;
+    }
+    .hero-reel:hover { border-color: #fff8; }
+    .hero-reel:focus-visible { outline: 3px solid #b9a8ff; outline-offset: 5px; }
+    .hero-reel-title {
+      display: grid;
+      gap: .18em;
+      text-align: center;
+      font: 900 clamp(1.25rem, 8cqw, 3.5rem) / 1.05 "Arial Black", system-ui, sans-serif;
+      letter-spacing: -.025em;
+    }
+    .hero-reel-i { position: relative; }
+    .hero-reel-i::after {
+      position: absolute;
+      top: .24em;
+      left: 50%;
+      width: .29em;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #d84c59;
+      transform: translateX(-50%);
+      content: "";
+    }
+    .hero-reel-icon {
+      position: absolute;
+      inset: auto auto clamp(6px, 1.7vw, 15px) clamp(6px, 1.7vw, 15px);
+      display: grid;
+      place-items: center;
+      width: clamp(26px, 5.6vw, 44px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #191d24;
+      color: #fff;
+      font-size: clamp(.65rem, 1.8vw, .9rem);
+    }
+  </style>
+  <script>
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    function resetPortfolioScroll() {
+      if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
+    resetPortfolioScroll();
+    window.addEventListener('pageshow', resetPortfolioScroll);
+  </script>
 </head>
 <body>
   <!-- ============ HEADER + MAYA TIME SLIDER ============ -->
@@ -22,7 +82,6 @@
         <span class="brand-txt"><b>ارشیا امیرآبادی</b><small>انیماتور سه‌بعدی</small></span>
       </a>
       <nav class="menu" aria-label="بخش‌ها">
-        <a href="#process">روش کار</a>
         <a href="#work">نمونه‌کارها</a>
         <a href="#experience">سوابق</a>
         <a href="#ai">هوش مصنوعی</a>
@@ -55,14 +114,16 @@
         <p class="role">انیماتور سه‌بعدی و سرپرست موشن‌کپچر</p>
       </div>
 
-      <div class="head-stage" id="headStage">
-        <span class="head-glow" aria-hidden="true"></span>
-        <canvas id="headCv" width="339" height="412" role="img" aria-label="کاراکتر ارشیا که به نشانگر ماوس نگاه می‌کند"></canvas>
-        <span class="head-floor" aria-hidden="true"></span>
-      </div>
+      <button class="hero-reel" type="button" data-reel aria-label="پخش دمو ریل ارشیا امیرآبادی">
+        <span class="hero-reel-title" dir="ltr" aria-hidden="true">
+          <span>Arshia Amirabad<span class="hero-reel-i">ı</span></span>
+          <span>DemoReel</span>
+        </span>
+        <span class="hero-reel-icon" aria-hidden="true">▶</span>
+      </button>
 
       <div class="hero-bottom">
-        <p class="lede">من ارشیا امیرآبادی، انیماتور سه‌بعدی و سرپرست موشن‌کپچر هستم. در چهار سال گذشته برای فیلم‌های سینمایی، سریال‌ها و تیزرهای تبلیغاتی، از انیمیشن کی‌فریم کاراکتر و آبجکت تا سرپرستی ضبط و پاک‌سازی موشن‌کپچر کار کرده‌ام. شات‌ها را در آنریل انجین از چیدمان و نورپردازی تا رندر نهایی آماده می‌کنم و در پروژه‌های شخصی، ابزارهای هوش مصنوعی را با فرایند تولید انیمیشن تلفیق می‌کنم.</p>
+        <p class="lede">در پروژه‌های سینمایی، تلویزیونی و تبلیغاتی، حرکت و بازی کاراکتر را با انیمیشن کی‌فریم و موشن‌کپچر اجرا می‌کنم. تجربه‌ام اجرای حرفه‌ای Layout و Previs، سرپرستی ضبط و پاک‌سازی داده‌های حرکتی و اصلاح تایمینگ و بازی کاراکتر در شات را در بر می‌گیرد.</p>
         <div class="hero-side">
           <div class="facts">
             <div><b>۴ سال</b><span>سابقه‌ی حرفه‌ای</span></div>
@@ -70,7 +131,6 @@
             <div><b>۱۱ پروژه</b><span>سریال، سینما و تیزر</span></div>
           </div>
           <div class="hero-cta">
-            <button class="pill-btn" data-reel>پخش دمو ریل ▶</button>
             <a class="ghost-btn" href="#work">دیدن نمونه‌کارها</a>
           </div>
         </div>
@@ -85,70 +145,20 @@
       <div class="strip-track" id="strip"></div>
     </section>
 
-    <!-- ============ PROCESS / GRAPH EDITOR ============ -->
-    <section class="process" id="process">
-      <div class="sh reveal">
-        <span class="kicker" dir="ltr">01 — PROCESS</span>
-        <h2 class="display">از داده‌ی خام تا حرکت نهایی</h2>
-        <p class="sub">این نمودار به سبک گراف ادیتور مایا روند کار روی هر شات را نشان می‌دهد. با اسکرول صفحه، داده‌ی خام موشن‌کپچر پاک‌سازی می‌شود و به منحنی‌های صاف با کلیدهای قابل ویرایش می‌رسد.</p>
-      </div>
-      <div class="ge" id="ge">
-        <div class="ge-panel">
-          <div class="ge-bar">
-            <span class="ge-title"><i class="dots"><b></b><b></b><b></b></i>گراف ادیتور · <span dir="ltr">hips_ctrl</span></span>
-            <span class="ax" dir="ltr"><span class="x">tx</span><span class="y">ty</span><span class="z">tz</span></span>
-          </div>
-          <canvas id="graph" role="img" aria-label="نمودار حرکت که از داده‌ی لرزان به منحنی صاف تبدیل می‌شود"></canvas>
-          <div class="ge-foot">
-            <span id="geState">داده‌ی خام موشن‌کپچر</span>
-            <div class="meter" aria-hidden="true"><i id="geMeter"></i></div>
-            <span id="gePct">۰٪</span>
-          </div>
-        </div>
-        <div class="steps">
-          <article class="step" data-at="0">
-            <div class="k"><span dir="ltr">01</span> مرحله‌ی ۱</div>
-            <h3>سرپرستی ضبط و پاک‌سازی موشن‌کپچر</h3>
-            <p>داده‌ی خام موشن‌کپچر معمولاً لرزش، پرش مارکر و لغزش پا دارد. در این مرحله این خطاها برطرف می‌شود، تماس دست و پا با زمین و اشیا اصلاح می‌شود و حرکت به‌درستی روی ریگ کاراکتر منتقل می‌شود.</p>
-          </article>
-          <article class="step" data-at="0.4">
-            <div class="k"><span dir="ltr">02</span> مرحله‌ی ۲</div>
-            <h3>انیمیت دستی کاراکتر و آبجکت</h3>
-            <p>حرکت‌هایی که با موشن‌کپچر ضبط‌شدنی نیستند به روش کی‌فریم در مایا ساخته می‌شوند؛ از حیوانات و کاراکترهای کارتونی تا بازی چهره و آبجکت‌هایی که وزن و تایمینگ دقیق می‌خواهند.</p>
-          </article>
-          <article class="step" data-at="0.75">
-            <div class="k"><span dir="ltr">03</span> مرحله‌ی ۳</div>
-            <h3>چیدمان، نور و رندر در آنریل</h3>
-            <p>شات در آنریل انجین تکمیل می‌شود. چیدمان محیط، نورپردازی و رندر نهایی در این مرحله انجام می‌گیرد.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ WORK ============ -->
     <section class="projects" id="work">
       <div class="sh reveal">
-        <span class="kicker" dir="ltr">02 — WORK</span>
+        <span class="kicker" dir="ltr">01 — WORK</span>
         <h2 class="display">نمونه‌کارها</h2>
         <p class="sub">تصاویر و کلیپ‌ها از دمو ریل انتخاب شده‌اند. با نگه داشتن نشانگر روی هر کار، کلیپ کوتاه آن پخش می‌شود و با کلیک، دمو ریل از همان شات باز می‌شود.</p>
       </div>
       <div class="stack" id="stack"></div>
     </section>
 
-    <!-- ============ REEL BANNER ============ -->
-    <section class="reel-banner">
-      <button class="reel-card reveal" data-reel aria-label="پخش دمو ریل">
-        <img src="../media/hero-poster.jpg" alt="" loading="lazy">
-        <span class="reel-text">دمو ریل</span>
-        <span class="reel-play">▶</span>
-        <span class="reel-meta">۶ دقیقه</span>
-      </button>
-    </section>
-
     <!-- ============ EXPERIENCE ============ -->
     <section class="experience" id="experience">
       <div class="sh reveal">
-        <span class="kicker" dir="ltr">03 — EXPERIENCE</span>
+        <span class="kicker" dir="ltr">02 — EXPERIENCE</span>
         <h2 class="display">سوابق کاری</h2>
       </div>
       <div class="exp-grid">
@@ -210,7 +220,7 @@
     <!-- ============ AI EXPERIENCE ============ -->
     <section class="experience" id="ai">
       <div class="sh reveal">
-        <span class="kicker" dir="ltr">04 — AI</span>
+        <span class="kicker" dir="ltr">03 — AI</span>
         <h2 class="display">تجربهٔ کار با هوش مصنوعی</h2>
       </div>
       <div class="exp-grid">
@@ -236,7 +246,7 @@
     <!-- ============ TOOLS / DOPE SHEET ============ -->
     <section class="tools-sec" id="tools">
       <div class="sh reveal">
-        <span class="kicker" dir="ltr">05 — TOOLS</span>
+        <span class="kicker" dir="ltr">04 — TOOLS</span>
         <h2 class="display">ابزارها</h2>
         <p class="sub">سطح تسلط به هر نرم‌افزار به شیوه‌ی کلیدهای دوپ‌شیت نمایش داده شده است. یک کلید سطح مقدماتی، دو کلید سطح متوسط و سه کلید سطح پیشرفته را نشان می‌دهد.</p>
       </div>
@@ -250,7 +260,7 @@
       <span class="orb float c1"></span>
       <span class="bolt float c2"></span>
       <div class="contact-head reveal">
-        <span class="kicker dark" dir="ltr">06 — CONTACT</span>
+        <span class="kicker dark" dir="ltr">05 — CONTACT</span>
         <h2 class="display">همکاری در پروژه‌ی بعدی شما</h2>
         <p>انیمیشن شات، سرپرستی تیم انیمیشن و پاک‌سازی موشن‌کپچر برای سریال، فیلم سینمایی و تیزر تبلیغاتی. برای هماهنگی از یکی از راه‌های زیر در تماس باشید.</p>
       </div>
@@ -278,7 +288,6 @@
       <div class="foot-links">
         <div>
           <h4>بخش‌ها</h4>
-          <a href="#process">روش کار</a>
           <a href="#work">نمونه‌کارها</a>
           <a href="#experience">سوابق</a>
           <a href="#ai">هوش مصنوعی</a>
@@ -304,7 +313,6 @@
   </dialog>
 
   <script src="works.js"></script>
-  <script src="script.js"></script>
-  <script src="head.js"></script>
+  <script src="script.js?v=reel"></script>
 </body>
 </html>
