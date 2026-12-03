@@ -17,8 +17,10 @@
       position: relative;
       z-index: 2;
       display: grid;
-      place-items: center;
+      place-content: center;
+      justify-items: center;
       width: min(100%, 690px);
+      min-height: 128px;
       aspect-ratio: 726 / 309;
       margin: clamp(24px, 4vw, 44px) auto;
       border: 1px solid #ffffff26;
@@ -50,17 +52,70 @@
       transform: translateX(-50%);
       content: "";
     }
+    .hero-reel-controls {
+      position: relative;
+      margin-top: clamp(9px, 3cqw, 20px);
+    }
     .hero-reel-icon {
-      position: absolute;
-      inset: auto auto clamp(6px, 1.7vw, 15px) clamp(6px, 1.7vw, 15px);
       display: grid;
       place-items: center;
-      width: clamp(26px, 5.6vw, 44px);
+      width: clamp(32px, 8.5cqw, 58px);
       aspect-ratio: 1;
       border-radius: 50%;
       background: #191d24;
       color: #fff;
-      font-size: clamp(.65rem, 1.8vw, .9rem);
+      font-size: clamp(.8rem, 2.9cqw, 1.3rem);
+      padding-left: .12em;
+      transition: background-color .2s ease;
+    }
+    .hero-reel:is(:hover, :focus-visible) .hero-reel-icon { background: #5832a8; }
+    .hero-reel-callout {
+      --arrow-width: clamp(12px, 4cqw, 28px);
+      position: absolute;
+      left: calc(100% + var(--arrow-width) + 6px);
+      top: 50%;
+      isolation: isolate;
+      transform: translateY(-50%);
+      padding: clamp(5px, 1.5cqw, 10px) clamp(6px, 2cqw, 15px);
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 0 3px 12px #191d242b;
+      color: #34225c;
+      font-size: clamp(.60rem, 2.35cqw, 1rem);
+      font-weight: 800;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .hero-reel-callout::before {
+      position: absolute;
+      z-index: -1;
+      width: 40%;
+      height: 70%;
+      top: -28%;
+      left: 22%;
+      border-radius: 50%;
+      background: #fff;
+      content: "";
+    }
+    .hero-reel-arrow {
+      position: absolute;
+      top: 50%;
+      right: calc(100% + 3px);
+      width: var(--arrow-width);
+      height: 2px;
+      border-radius: 2px;
+      background: #5832a8;
+    }
+    .hero-reel-arrow::before {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 6px;
+      height: 6px;
+      border: solid #5832a8;
+      border-width: 0 0 2px 2px;
+      transform: translateY(-50%) rotate(45deg);
+      content: "";
     }
     .media-only .tile::after { content: none; }
     .media-only .tile,
@@ -173,7 +228,10 @@
           <span>Arshia Amirabadi Farahan<span class="hero-reel-i">ı</span></span>
           <span>DemoReel</span>
         </span>
-        <span class="hero-reel-icon" aria-hidden="true">▶</span>
+        <span class="hero-reel-controls" dir="ltr" aria-hidden="true">
+          <span class="hero-reel-icon">▶</span>
+          <span class="hero-reel-callout" dir="rtl">برای پخش کلیک کنید<span class="hero-reel-arrow"></span></span>
+        </span>
       </button>
 
       <div class="hero-bottom">
