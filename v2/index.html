@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -172,6 +172,205 @@
     .ai-grid .box h3 { font-size: 1.12rem; }
     .ai-grid .box p { line-height: 1.95; }
   </style>
+  <style id="liquid-glass-theme">
+    :root {
+      color-scheme: dark;
+      --bg: #090c15;
+      --text: #f0f3ff;
+      --muted: #a8b2c9;
+      --key: #b7c8ff;
+      --line: #c3d2ff26;
+      --card: #131a2a;
+      --ge-bg: #111827;
+      --ge-line: #b5c5fc24;
+      --grad: linear-gradient(135deg, #dbe5ff, #acbfff 55%, #9de4e4);
+      --lg-fill: #5269c9;
+      --lg-foreground: #f3f5ff;
+      --lg-glass: #819de630;
+      --lg-blur: 20px;
+      --lg-rim-shine: .76;
+    }
+    body {
+      color: var(--text);
+      background: radial-gradient(ellipse at 86% 4%, #202c56 0%, transparent 36%),
+                  radial-gradient(ellipse at 10% 27%, #102d39 0%, transparent 34%),
+                  radial-gradient(ellipse at 68% 66%, #1b2045 0%, transparent 33%), var(--bg);
+      background-attachment: fixed;
+    }
+    .top, .top.scrolled {
+      background: transparent;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      border: none;
+      padding-inline: var(--pad);
+      padding-top: max(12px, env(safe-area-inset-top));
+    }
+    .top-row {
+      position: relative;
+      isolation: isolate;
+      width: min(100%, 1290px);
+      height: auto;
+      min-height: 66px;
+      margin-inline: auto;
+      padding: 9px clamp(12px, 2.2vw, 27px);
+      border: 1px solid #d5e0ff2b;
+      border-radius: 27px;
+      background: linear-gradient(145deg, #a4baff27, #1926408c 63%, #81b9d023);
+      box-shadow: inset 0 1px #e6ecff35, 0 14px 36px #0005;
+      -webkit-backdrop-filter: blur(20px) saturate(1.3);
+      backdrop-filter: blur(20px) saturate(1.3);
+    }
+    .glass-surface {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      z-index: -1;
+    }
+    .top-row:has([data-glisse-active]) {
+      background: #10193355;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    .brand-mark { width: 35px; height: 35px; background: #bfcbff32; box-shadow: inset 0 1px #e6edff5c; }
+    .brand-mark i { background: #d7e4ff; }
+    .menu { gap: 2px; padding: 3px; border-color: #ecf1ff16; background: #0c142039; }
+    .menu a { color: #c0cce3; padding-inline: clamp(10px, 1.15vw, 16px); }
+    .menu a:is(.on,:hover) { color: #f9faff; background: #c8d6ff25; }
+    .top-end { gap: 12px; }
+    .glass-reel-mount:empty, .reel-nav-fallback[hidden] { display: none; }
+    .top .slider { width: min(100%, 1250px); height: 11px; margin: 4px auto 0; opacity: .43; }
+    .hero {
+      width: min(100%, 1430px);
+      min-height: min(790px, 100svh);
+      margin: 0 auto;
+      padding: clamp(132px, 16vh, 174px) var(--pad) clamp(55px, 9vh, 95px);
+      display: grid;
+      grid-template-areas: 'intro reel' 'details reel';
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr);
+      gap: 26px clamp(24px, 5vw, 82px);
+      align-content: center;
+      align-items: center;
+      overflow: visible;
+    }
+    .hero::before { content: none; }
+    .hero-in { grid-area: intro; text-align: start; }
+    .hero-title { font-size: clamp(2.9rem, 6.1vw, 6.75rem); text-align: right; line-height: .96; letter-spacing: -.052em; }
+    .hero-title .grad { font-size: .73em; line-height: 1.08; margin-top: .13em; }
+    .hero-in .role { margin: 20px 0 0; color: #d6e0f9; font-size: clamp(.98rem, 1.8vw, 1.26rem); }
+    .hero-bottom { grid-area: details; grid-template-columns: minmax(0,1fr); gap: 19px; align-self: start; }
+    .hero-bottom .lede { color: #b9c5dc; line-height: 1.95; max-width: 46ch; }
+    .hero-side { gap: 18px; }
+    .hero-side .facts { gap: 8px; }
+    .hero-side .facts > div {
+      border: 1px solid #c2d1ff20;
+      border-radius: 16px;
+      background: linear-gradient(155deg,#b3c9f31d,#14203b42 70%);
+      box-shadow: inset 0 1px #e5eeff15;
+    }
+    .hero-reel {
+      isolation: isolate;
+      overflow: hidden;
+      grid-area: reel;
+      width: 100%;
+      min-height: 180px;
+      aspect-ratio: 1.42;
+      margin: 0;
+      border: 1px solid #ccd9ff76;
+      border-radius: clamp(22px, 4vw, 42px);
+      background: #192233;
+      box-shadow: inset 0 1px #f4f3ff85, 0 28px 95px #0008;
+      color: #fff;
+    }
+    .hero-reel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(170deg, #09162844, #0b1425de 83%),
+                  radial-gradient(ellipse at 20% 5%, #94bbff46, transparent 70%);
+    }
+    .reel-art { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 65% 42%; transform: scale(1.21); }
+    .hero-reel .glass-surface { z-index: 0; }
+    .hero-reel-title, .hero-reel-controls { position: relative; z-index: 1; }
+    .hero-reel-title {
+      gap: .45em;
+      color: #fff;
+      font: 850 clamp(1.55rem, 7.3cqw, 3.5rem) / 1 "Arial Black", system-ui, sans-serif;
+      text-shadow: 0 3px 24px #0206179c;
+    }
+    .hero-reel-title > span:first-child { font-size: .49em; letter-spacing: .005em; }
+    .hero-reel-i::after { background: #ffc2b3; }
+    .hero-reel-icon {
+      width: clamp(45px, 12cqw, 76px);
+      background: #d5e3ff34;
+      border: 1px solid #edf4ffc0;
+      box-shadow: inset 0 1px #fff8, 0 8px 26px #0006;
+      -webkit-backdrop-filter: blur(7px);
+      backdrop-filter: blur(7px);
+    }
+    .hero-reel:is(:hover, :focus-visible) .hero-reel-icon { background: #9fafeb8c; }
+    .hero-reel-callout { background: #e4ecff; color: #202b49; }
+    .hero-reel-callout::before { background: inherit; }
+    .hero-reel-arrow { background: #e4ecff; }
+    .hero-reel-arrow::before { border-color: #e4ecff; }
+    .pill-btn, .ghost-btn, .view-btn, .copy {
+      border: 1px solid #c6d6ff42;
+      background: #9fbbf021;
+      color: #f4f7ff;
+      box-shadow: inset 0 1px #fff2;
+    }
+    .pill-btn:hover, .ghost-btn:hover, .view-btn:hover, .copy:hover { background: #b8cbff45; color: #fff; box-shadow: 0 5px 20px #0003; transform: none; }
+    .marquee { color: #d8e1f8; background: #94ace012; border-block: 1px solid #bccaff18; }
+    .strip { padding-top: 20px; }
+    .strip-track img { border: 1px solid #bed2ff32; border-radius: 20px; }
+    .display { letter-spacing: -.03em; }
+    .sh .sub { line-height: 1.95; }
+    .kicker, .pcard-num { display: none; }
+    .pcard, .box, .dope, .citem {
+      border: 1px solid #cbd9ff26;
+      background: linear-gradient(155deg, #b0c5ff20, #18254368 48%, #09121e52);
+      box-shadow: inset 0 1px #ecf1ff21, 0 14px 44px #05091455;
+    }
+    .pcard { position: relative; top: auto; margin-bottom: 20px; border-radius: clamp(20px, 4vw, 34px); }
+    .tile { border-radius: 15px; }
+    .exp { border-top-color: #c5d5ff24; }
+    .dope-h { background: #b2c9ff15; }
+    .contact.light {
+      position: relative;
+      margin: 36px var(--pad) 0;
+      padding: clamp(24px, 6vw, 76px);
+      border: 1px solid #c5d5ff36;
+      border-radius: 30px;
+      background: radial-gradient(ellipse at 5% 0%, #a9cbff31, transparent 74%), #141c36;
+      color: var(--text);
+    }
+    .contact-head p, .contact .lbl { color: var(--muted); }
+    .contact .citem .v { color: var(--text); overflow-wrap: anywhere; }
+    .contact :is(.orb,.bolt), .footer .shapes { display: none; }
+    .foot-name { color: #bec8e5; white-space: normal; }
+    .lightbox { border-color: #c2d5ff48; border-radius: 28px; background: #182135; }
+    @media (max-width: 900px) {
+      html { scroll-padding-top: 132px; }
+      .top-row { grid-template-columns: minmax(0,1fr) auto; gap: 7px; }
+      .top-row .menu { display: flex; grid-column: 1 / -1; grid-row: 2; justify-content: safe center; overflow-x: auto; scrollbar-width: none; }
+      .top-row a { white-space: nowrap; }
+      .hero { grid-template-areas: 'intro' 'reel' 'details'; grid-template-columns: minmax(0,1fr); padding-top: 153px; min-height: 0; }
+      .hero-title,.hero-in { text-align: center; }
+      .hero-title { font-size: clamp(3rem, 10.1vw, 5.6rem); }
+      .hero-reel { width: min(100%, 630px); justify-self: center; aspect-ratio: 1.62; }
+      .hero-bottom { width: min(100%,630px); }
+      .hero-bottom .lede { max-width: none; }
+    }
+    @media (max-width: 410px) {
+      .top-row .menu a { padding-inline: 8px; font-size: .77rem; }
+      .brand-mark { display: none; }
+      .hero-reel-controls { direction: ltr; }
+      .hero-reel-callout { font-size: .62rem; }
+      .hero-reel { border-radius: 22px; }
+    }
+  </style>
   <script>
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     function resetPortfolioScroll() {
@@ -186,6 +385,7 @@
   <!-- ============ HEADER + MAYA TIME SLIDER ============ -->
   <header class="top" id="nav">
     <div class="top-row">
+      <div class="glass-surface" data-glisse-layer="navigation" aria-hidden="true"></div>
       <a class="brand" href="#top">
         <span class="brand-mark" aria-hidden="true"><i></i></span>
         <span class="brand-txt"><b>ارشیا امیرآبادی فراهانی</b><small>انیماتور سه‌بعدی</small></span>
@@ -199,7 +399,8 @@
       </nav>
       <div class="top-end">
         <span class="fc" aria-hidden="true">فریم <b id="frame">۰۰۰۱</b> از ۷۵۰</span>
-        <button class="pill-btn small" data-reel>دمو ریل ▶</button>
+        <button class="pill-btn small reel-nav-fallback" data-reel>دمو ریل ▶</button>
+        <div class="glass-reel-mount" data-glisse-reel></div>
       </div>
     </div>
     <div class="slider" aria-hidden="true">
@@ -212,18 +413,17 @@
   <main id="top">
     <!-- ============ HERO ============ -->
     <section class="hero">
-      <span class="orb float h1o"></span>
-      <span class="orb float h2o"></span>
-      <span class="ring float h3o"></span>
       <div class="hero-in">
         <h1 class="hero-title" dir="ltr">
           <span class="line">Arshia</span>
-          <span class="line grad" style="font-size: min(1em, 8vw)">Amirabadi Farahani</span>
+          <span class="line grad">Amirabadi Farahani</span>
         </h1>
         <p class="role">انیماتور سه‌بعدی و سرپرست موشن‌کپچر</p>
       </div>
 
       <button class="hero-reel" type="button" data-reel aria-label="پخش دمو ریل ارشیا امیرآبادی فراهانی">
+        <img class="reel-art" src="../media/window.jpg" alt="" decoding="async" fetchpriority="high" data-glisse-backdrop>
+        <span class="glass-surface" data-glisse-layer="reel" aria-hidden="true"></span>
         <span class="hero-reel-title" dir="ltr" aria-hidden="true">
           <span>Arshia Amirabadi Farahan<span class="hero-reel-i">ı</span></span>
           <span>DemoReel</span>
@@ -428,5 +628,45 @@
 
   <script src="works.js?v=all-project-loops"></script>
   <script src="script.js?v=portfolio-shots"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.3.1",
+        "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+        "react-dom": "https://esm.sh/react-dom@18.3.1?external=react",
+        "react-dom/client": "https://esm.sh/react-dom@18.3.1/client?external=react",
+        "glisse": "https://esm.sh/glisse@1.0.2?external=react,react-dom"
+      }
+    }
+  </script>
+  <script type="module">
+    Promise.all([import('react'), import('react-dom/client'), import('glisse')])
+      .then(([{ createElement: h, useEffect }, { createRoot }, { Glass, Button }]) => {
+        function GlassLayer({ mount }) {
+          useEffect(() => { mount.dataset.glisseActive = ''; }, [mount]);
+          const isReel = mount.dataset.glisseLayer === 'reel';
+          return h(Glass, {
+            variant: isReel ? 'clear' : 'regular',
+            style: { position: 'absolute', inset: 0, borderRadius: 'inherit', opacity: isReel ? .36 : 1 }
+          });
+        }
+        function ReelAction({ original }) {
+          useEffect(() => {
+            original.hidden = true;
+            return () => { original.hidden = false; };
+          }, [original]);
+          return h(Button, { variant: 'filled', size: 'lg', onClick: () => original.click() }, 'دمو ریل ▶');
+        }
+        document.querySelectorAll('[data-glisse-layer]').forEach((mount) => {
+          createRoot(mount).render(h(GlassLayer, { mount }));
+        });
+        const mount = document.querySelector('[data-glisse-reel]');
+        const original = document.querySelector('.reel-nav-fallback');
+        if (mount && original) createRoot(mount).render(h(ReelAction, { original }));
+      })
+      .catch(() => {
+        // Static controls and the CSS glass treatment remain available offline.
+      });
+  </script>
 </body>
 </html>
